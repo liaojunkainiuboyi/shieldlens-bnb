@@ -88,7 +88,7 @@ npx --yes serve app
 
 ## 4. Ready-to-Post X (Twitter) Thread
 
-> Copy and publish this thread from your X account, then paste the published post URL into the HackQuest submission form. Replace `[FILL_*]` slots before posting.
+> Copy and publish this thread from your X account, then paste the published post URL into the HackQuest submission form (replace `[PASTE_YOUTUBE_URL]` in Tweet 5 once your demo video is uploaded).
 
 **Tweet 1/5 (Hook)**
 Most onchain payroll and OTC flows on BNB Chain expose every salary, counterparty, and treasury balance forever.
