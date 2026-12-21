@@ -1,0 +1,30 @@
+{
+  "name": "shieldlens-bnb",
+  "version": "1.0.0",
+  "description": "ShieldLens BNB — AnomaPay ARM Shielded Intent Protocol Engine, Zama ERC-7984 Confidential Adapter, and 0xbow ASP Privacy Pools v2 Inspector for BNB Chain",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node tests/test-shieldlens.mjs",
+    "cli": "node cli.mjs",
+    "verify-rpc": "node cli.mjs live-rpc"
+  },
+  "keywords": [
+    "bnb-chain",
+    "bsc",
+    "privacy",
+    "anomapay",
+    "anoma-resource-machine",
+    "erc-7984",
+    "zama",
+    "fhevm",
+    "0xbow",
+    "privacy-pools",
+    "asp",
+    "pedersen-commitments",
+    "selective-disclosure"
+  ],
+  "license": "MIT"
+}

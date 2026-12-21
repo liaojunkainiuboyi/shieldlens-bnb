@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="shieldlens-title shieldlens-desc">
+  <title id="shieldlens-title">ShieldLens BNB 3-Tier Privacy Architecture</title>
+  <desc id="shieldlens-desc">Three-tier architecture diagram for ShieldLens BNB showing the Zero-Build Interactive Web Studio, the Zero-Dependency ARM Cryptographic and ASP Compliance Engine with CLI, and the Solidity 0.8.24 Protocol Adapters alongside Live BSC Testnet Zama ERC-7984 and BSC Mainnet 0xbow Privacy Pools v2 RPC Inspection.</desc>
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="50%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E1526"/>
+      <stop offset="100%" stop-color="#0A101D"/>
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121B30"/>
+      <stop offset="100%" stop-color="#0C1322"/>
+    </linearGradient>
+
+    <linearGradient id="goldCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F0B90B"/>
+      <stop offset="55%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+
+    <linearGradient id="cyanEmerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+
+    <linearGradient id="goldAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F0B90B"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.35"/>
+    </pattern>
+
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#F0B90B"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#00E5FF"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#10B981"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="720" fill="url(#bgGrad)"/>
+  <rect width="1200" height="720" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 18)">
+    <rect x="0" y="4" width="10" height="44" rx="3" fill="url(#goldCyan)"/>
+    <text x="22" y="23" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="0.6">SHIELDLENS BNB · 3-TIER ONCHAIN PRIVACY ARCHITECTURE</text>
+    <text x="22" y="44" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">AnomaPay Shielded Intents (ARM) + Compliant Privacy Pools (ASP) + Live BSC ERC-7984 &amp; 0xbow RPC Inspector</text>
+
+    <!-- Status Badges -->
+    <g transform="translate(756, 6)">
+      <rect x="0" y="0" width="120" height="26" rx="13" fill="#2A2005" stroke="#F0B90B" stroke-width="1.2"/>
+      <circle cx="15" cy="13" r="4" fill="#F0B90B"/>
+      <text x="26" y="17" fill="#FDE68A" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">BSC 97 / 56</text>
+
+      <rect x="128" y="0" width="118" height="26" rx="13" fill="#042430" stroke="#00E5FF" stroke-width="1.2"/>
+      <text x="187" y="17" text-anchor="middle" fill="#A5F3FC" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">ANOMAPAY ARM</text>
+
+      <rect x="254" y="0" width="118" height="26" rx="13" fill="#06281E" stroke="#10B981" stroke-width="1.2"/>
+      <text x="313" y="17" text-anchor="middle" fill="#6EE7B7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">ERC-7984+ASP</text>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TIER 1: ZERO-BUILD INTERACTIVE WEB STUDIO                             -->
+  <!-- ===================================================================== -->
+  <g transform="translate(36, 78)">
+    <rect x="0" y="0" width="1128" height="154" rx="12" fill="url(#panelGrad)" stroke="#1E3A5F" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1128" height="4" rx="2" fill="url(#goldCyan)"/>
+
+    <!-- Tier 1 Header -->
+    <rect x="18" y="14" width="68" height="22" rx="5" fill="#2A2005" stroke="#F0B90B" stroke-width="1"/>
+    <text x="52" y="29" text-anchor="middle" fill="#F0B90B" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">TIER 1</text>
+    <text x="98" y="29" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Interactive Privacy Studio (app/) · Zero-Build-Step, Zero-CDN Web Console</text>
+
+    <!-- Explicit Provenance Pills -->
+    <rect x="694" y="12" width="194" height="24" rx="12" fill="#06281E" stroke="#10B981" stroke-width="1"/>
+    <circle cx="708" cy="24" r="3.5" fill="#10B981"/>
+    <text x="719" y="28" fill="#6EE7B7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2" font-weight="700">ON-CHAIN VERIFIED RPC</text>
+
+    <rect x="896" y="12" width="214" height="24" rx="12" fill="#042430" stroke="#00E5FF" stroke-width="1"/>
+    <circle cx="910" cy="24" r="3.5" fill="#00E5FF"/>
+    <text x="921" y="28" fill="#A5F3FC" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2" font-weight="700">IN-BROWSER CRYPTO SIM</text>
+
+    <!-- 4 Tab Cards -->
+    <g transform="translate(18, 48)">
+      <rect x="0" y="0" width="264" height="90" rx="8" fill="url(#cardGrad)" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="12" y="21" fill="#F0B90B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Tab 1 · ARM Shielded Intent Studio</text>
+      <text x="12" y="40" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">DAO Payroll, OTC Swap &amp; Grant Split</text>
+      <text x="12" y="57" fill="#94A3B8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Pedersen Delta Balance + Nullifiers</text>
+      <text x="12" y="75" fill="#F43F5E" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Tamper (+1 wei) =&gt; FAIL Proof Test</text>
+    </g>
+
+    <g transform="translate(294, 48)">
+      <rect x="0" y="0" width="264" height="90" rx="8" fill="url(#cardGrad)" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="12" y="21" fill="#00E5FF" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Tab 2 · Leakage X-Ray Visualizer</text>
+      <text x="12" y="40" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Naive BEP-20 Trace vs ShieldLens</text>
+      <text x="12" y="57" fill="#94A3B8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">4-Vector Exposure Gauge (0-100)</text>
+      <text x="12" y="75" fill="#10B981" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Amount · Graph · Timing · Gas-Payer</text>
+    </g>
+
+    <g transform="translate(570, 48)">
+      <rect x="0" y="0" width="264" height="90" rx="8" fill="url(#cardGrad)" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="12" y="21" fill="#10B981" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Tab 3 · ASP &amp; Auditor View-Key</text>
+      <text x="12" y="40" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Clean vs Sanctioned Pool Screening</text>
+      <text x="12" y="57" fill="#94A3B8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Dual Merkle Proofs (Deposit + ASP)</text>
+      <text x="12" y="75" fill="#7DD3FC" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">AES-256-GCM Selective Disclosure</text>
+    </g>
+
+    <g transform="translate(846, 48)">
+      <rect x="0" y="0" width="264" height="90" rx="8" fill="url(#cardGrad)" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="12" y="21" fill="#F0B90B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Tab 4 · Live BSC Protocol Inspector</text>
+      <text x="12" y="40" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Direct Browser JSON-RPC Probing</text>
+      <text x="12" y="57" fill="#94A3B8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">js/bsc-live.js + js/crypto-browser.js</text>
+      <text x="12" y="75" fill="#10B981" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Live Block, Bytecode &amp; JSON Export</text>
+    </g>
+  </g>
+
+  <!-- Tier 1 -> Tier 2 Connectors -->
+  <g>
+    <line x1="330" y1="232" x2="330" y2="266" stroke="#00E5FF" stroke-width="2" marker-end="url(#arrowCyan)"/>
+    <rect x="195" y="240" width="270" height="19" rx="4" fill="#060B16" stroke="#00E5FF" stroke-width="0.9"/>
+    <text x="330" y="253" text-anchor="middle" fill="#A5F3FC" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Identical BigInt Crypto &amp; ASP Rules</text>
+
+    <line x1="870" y1="232" x2="870" y2="266" stroke="#F0B90B" stroke-width="2" marker-end="url(#arrowGold)"/>
+    <rect x="735" y="240" width="270" height="19" rx="4" fill="#060B16" stroke="#F0B90B" stroke-width="0.9"/>
+    <text x="870" y="253" text-anchor="middle" fill="#FDE68A" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">JSON-RPC Schema &amp; CLI Reproducibility</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TIER 2: ZERO-DEPENDENCY NODE.JS CRYPTO & COMPLIANCE ENGINE            -->
+  <!-- ===================================================================== -->
+  <g transform="translate(36, 270)">
+    <rect x="0" y="0" width="1128" height="184" rx="12" fill="url(#panelGrad)" stroke="#164E63" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1128" height="4" rx="2" fill="url(#cyanEmerald)"/>
+
+    <rect x="18" y="14" width="68" height="22" rx="5" fill="#042430" stroke="#00E5FF" stroke-width="1"/>
+    <text x="52" y="29" text-anchor="middle" fill="#00E5FF" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">TIER 2</text>
+    <text x="98" y="29" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Zero-Dependency Cryptographic Engine &amp; Verification CLI (Node.js 20+ ESM · node:crypto)</text>
+
+    <!-- Card 2.1 -->
+    <g transform="translate(18, 48)">
+      <rect x="0" y="0" width="352" height="120" rx="8" fill="url(#cardGrad)" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="14" y="22" fill="#00E5FF" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">engine/arm-crypto.mjs · Anoma ARM Core</text>
+      <text x="14" y="42" fill="#CBD5E1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2">C = g^v * h^r mod p (256-bit Safe Prime)</text>
+      <text x="14" y="59" fill="#CBD5E1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2">Prod(C_in) == Prod(C_out) * h^(delta_r)</text>
+      <text x="14" y="77" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">ARM Resources (logicRef, labelRef, nonce, nk)</text>
+      <text x="14" y="94" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Depth-16 SHA-256 Merkle Tree + Nullifiers</text>
+      <text x="14" y="111" fill="#10B981" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">AES-256-GCM Authenticated Auditor View Keys</text>
+    </g>
+
+    <!-- Card 2.2 -->
+    <g transform="translate(388, 48)">
+      <rect x="0" y="0" width="352" height="120" rx="8" fill="url(#cardGrad)" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="14" y="22" fill="#10B981" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">engine/asp-compliance.mjs · Privacy Pools v2</text>
+      <text x="14" y="42" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Association Set Provider (ASP) Clean-Set Tree</text>
+      <text x="14" y="59" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Dual Proof: Deposit Inclusion + ASP Clean Root</text>
+      <text x="14" y="77" fill="#F43F5E" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2">Sanctioned Deposits =&gt; Deterministic Reject</text>
+      <text x="14" y="94" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Privacy Leakage Scorer (0-100 across 4 vectors)</text>
+      <text x="14" y="111" fill="#7DD3FC" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Auditable Compliance Without Breaking Privacy</text>
+    </g>
+
+    <!-- Card 2.3 -->
+    <g transform="translate(758, 48)">
+      <rect x="0" y="0" width="352" height="120" rx="8" fill="url(#cardGrad)" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="14" y="22" fill="#F0B90B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">engine/bsc-rpc.mjs + cli.mjs + tests/</text>
+      <text x="14" y="42" fill="#CBD5E1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.3">node cli.mjs live-rpc | demo-payroll</text>
+      <text x="14" y="59" fill="#CBD5E1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.3">node cli.mjs compile-intent | verify-asp</text>
+      <text x="14" y="76" fill="#CBD5E1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.3">node cli.mjs audit-viewkey</text>
+      <text x="14" y="94" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Live eth_blockNumber, eth_getCode, eth_call</text>
+      <text x="14" y="111" fill="#10B981" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Automated Suite: tests/test-shieldlens.mjs</text>
+    </g>
+  </g>
+
+  <!-- Tier 2 -> Tier 3 Connectors -->
+  <g>
+    <line x1="310" y1="454" x2="310" y2="488" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <rect x="172" y="462" width="276" height="19" rx="4" fill="#060B16" stroke="#10B981" stroke-width="0.9"/>
+    <text x="310" y="475" text-anchor="middle" fill="#6EE7B7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Solidity 0.8.24 ARM &amp; ASP Adapters</text>
+
+    <line x1="890" y1="454" x2="890" y2="488" stroke="#F0B90B" stroke-width="2" marker-end="url(#arrowGold)"/>
+    <rect x="738" y="462" width="304" height="19" rx="4" fill="#060B16" stroke="#F0B90B" stroke-width="0.9"/>
+    <text x="890" y="475" text-anchor="middle" fill="#FDE68A" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10">Live Read-Only BSC Testnet &amp; Mainnet RPC</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- TIER 3: SOLIDITY ADAPTERS & LIVE BNB CHAIN PROTOCOLS                  -->
+  <!-- ===================================================================== -->
+  <g transform="translate(36, 492)">
+    <rect x="0" y="0" width="1128" height="176" rx="12" fill="url(#panelGrad)" stroke="#4D3B0A" stroke-width="1.5"/>
+    <rect x="0" y="0" width="1128" height="4" rx="2" fill="url(#goldAmber)"/>
+
+    <rect x="18" y="14" width="68" height="22" rx="5" fill="#06281E" stroke="#10B981" stroke-width="1"/>
+    <text x="52" y="29" text-anchor="middle" fill="#10B981" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700">TIER 3</text>
+    <text x="98" y="29" fill="#F1F5F9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Solidity 0.8.24 Protocol Adapters (contracts/) &amp; Live BNB Chain Privacy Infrastructure</text>
+
+    <!-- Left Column: Solidity Contracts -->
+    <g transform="translate(18, 46)">
+      <rect x="0" y="0" width="538" height="114" rx="8" fill="url(#cardGrad)" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="14" y="21" fill="#10B981" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">ShieldLens Solidity 0.8.24 Reference Contracts (contracts/)</text>
+      <text x="14" y="42" fill="#E2E8F0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">ConfidentialIntentEscrow.sol</text>
+      <text x="232" y="42" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8">Merkle root ring, nullifiers, delta hook, view-key logs</text>
+      <text x="14" y="65" fill="#E2E8F0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">AssociationSetRegistry.sol</text>
+      <text x="232" y="65" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8">ASP clean-set root governance &amp; relayer fee cap</text>
+      <text x="14" y="88" fill="#E2E8F0" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.5">IERC7984Minimal.sol</text>
+      <text x="232" y="88" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8">Confidential fungible token interface (Zama fhEVM)</text>
+      <text x="14" y="106" fill="#00E5FF" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.8">Target Chain IDs: 97 (BSC Testnet) &amp; 56 (BNB Smart Chain Mainnet)</text>
+    </g>
+
+    <!-- Right Column: Live On-Chain Verified Targets -->
+    <g transform="translate(572, 46)">
+      <rect x="0" y="0" width="538" height="114" rx="8" fill="url(#cardGrad)" stroke="#1E293B" stroke-width="1.2"/>
+      <text x="14" y="21" fill="#F0B90B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Live On-Chain Inspected Contracts (Read-Only JSON-RPC)</text>
+      <text x="14" y="42" fill="#FDE68A" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2">BSC Testnet (97) · Zama ERC-7984 fhEVM Deployments:</text>
+      <text x="14" y="59" fill="#CBD5E1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.8">cUSDCMock 0xbD87...9e78 · USDCMock 0xF468...24DC · Registry 0x84c5...Db43</text>
+      <text x="14" y="81" fill="#6EE7B7" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2">BSC Mainnet (56) · 0xbow Privacy Pools v2 Deployments:</text>
+      <text x="14" y="98" fill="#CBD5E1" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="9.8">PoolVault 0x0Eb4...97ed · Entrypoint 0xca1e...F0C3 (eth_getCode live)</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(36, 682)">
+    <rect x="0" y="0" width="1128" height="24" rx="6" fill="#0A101D" stroke="#1E293B" stroke-width="1"/>
+    <text x="14" y="16" fill="#94A3B8" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10.2">BNB Privacy Hackathon (HackQuest) · Track: AnomaPay Onchain Privacy Made Easy · Zero External npm Dependencies · MIT License (2026 junkai liao)</text>
+  </g>
+</svg>
