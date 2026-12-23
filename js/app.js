@@ -409,34 +409,34 @@
 
     const naiveEnd = -90 + (naiveScore / 100) * 180;
     const shieldEnd = -90 + (shieldScore / 100) * 180;
-    const shieldColor = shieldScore <= 20 ? '#10B981' : shieldScore <= 55 ? '#D99B07' : '#EF4444';
+    const shieldColor = shieldScore <= 20 ? '#1B6B4F' : shieldScore <= 55 ? '#9A7228' : '#B9382C';
 
     const needlePt = polarToCartesian(cx, cy, rInner - 8, shieldEnd);
 
     return `
       <svg viewBox="0 0 380 178" width="100%" style="max-width:410px;height:auto;" role="img" aria-label="Privacy Exposure Gauge: Naive ${naiveScore}/100 vs ShieldLens ${shieldScore}/100">
         <!-- Background tracks -->
-        <path d="${describeArc(cx, cy, rOuter, -90, 90)}" fill="none" stroke="#1E2330" stroke-width="12" stroke-linecap="butt" />
-        <path d="${describeArc(cx, cy, rInner, -90, 90)}" fill="none" stroke="#181C26" stroke-width="12" stroke-linecap="butt" />
+        <path d="${describeArc(cx, cy, rOuter, -90, 90)}" fill="none" stroke="#E7E2D7" stroke-width="12" stroke-linecap="butt" />
+        <path d="${describeArc(cx, cy, rInner, -90, 90)}" fill="none" stroke="#EFECE4" stroke-width="12" stroke-linecap="butt" />
 
         <!-- Outer arc: Naive BEP-20 -->
-        <path d="${describeArc(cx, cy, rOuter, -90, naiveEnd)}" fill="none" stroke="#EF4444" stroke-width="12" stroke-linecap="butt" opacity="0.88" />
+        <path d="${describeArc(cx, cy, rOuter, -90, naiveEnd)}" fill="none" stroke="#B9382C" stroke-width="12" stroke-linecap="butt" opacity="0.86" />
 
         <!-- Inner arc: ShieldLens -->
         <path d="${describeArc(cx, cy, rInner, -90, Math.max(-86, shieldEnd))}" fill="none" stroke="${shieldColor}" stroke-width="12" stroke-linecap="butt" />
 
         <!-- Scale ticks -->
-        <text x="48" y="166" fill="#22C55E" font-size="10" font-family="monospace" font-weight="700">0 SAFE</text>
-        <text x="183" y="18" fill="#6B7280" font-size="10" font-family="monospace" font-weight="700">50</text>
-        <text x="292" y="166" fill="#F87171" font-size="10" font-family="monospace" font-weight="700">100 EXPOSED</text>
+        <text x="46" y="166" fill="#1B6B4F" font-size="10" font-family="monospace" font-weight="700">0 SAFE</text>
+        <text x="183" y="18" fill="#736D63" font-size="10" font-family="monospace" font-weight="700">50</text>
+        <text x="290" y="166" fill="#B9382C" font-size="10" font-family="monospace" font-weight="700">100 EXPOSED</text>
 
         <!-- Needle pointing to ShieldLens active exposure -->
         <line x1="${cx}" y1="${cy}" x2="${needlePt.x.toFixed(1)}" y2="${needlePt.y.toFixed(1)}" stroke="${shieldColor}" stroke-width="2.2" stroke-linecap="square" />
-        <circle cx="${cx}" cy="${cy}" r="4.5" fill="#0B0D11" stroke="${shieldColor}" stroke-width="2" />
+        <circle cx="${cx}" cy="${cy}" r="4.5" fill="#FFFFFF" stroke="${shieldColor}" stroke-width="2" />
 
         <!-- Center readout -->
         <text x="${cx}" y="${cy - 34}" text-anchor="middle" fill="${shieldColor}" font-size="26" font-family="monospace" font-weight="700">${shieldScore}/100</text>
-        <text x="${cx}" y="${cy - 17}" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="monospace" font-weight="600" letter-spacing="1.2">SHIELDLENS EXPOSURE</text>
+        <text x="${cx}" y="${cy - 17}" text-anchor="middle" fill="#5E5A52" font-size="10" font-family="monospace" font-weight="600" letter-spacing="1.2">SHIELDLENS EXPOSURE</text>
       </svg>
     `;
   }
@@ -454,12 +454,12 @@
           return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
         })
         .join(' ');
-      return `<polygon points="${pts}" fill="none" stroke="#222733" stroke-width="1" />`;
+      return `<polygon points="${pts}" fill="none" stroke="#DED8CC" stroke-width="1" />`;
     });
 
     const axes = angles.map((a) => {
       const pt = polarToCartesian(cx, cy, maxR, a);
-      return `<line x1="${cx}" y1="${cy}" x2="${pt.x.toFixed(1)}" y2="${pt.y.toFixed(1)}" stroke="#262C3B" stroke-width="1" />`;
+      return `<line x1="${cx}" y1="${cy}" x2="${pt.x.toFixed(1)}" y2="${pt.y.toFixed(1)}" stroke="#D4CDC0" stroke-width="1" />`;
     });
 
     const polyPoints = (field) =>
@@ -473,7 +473,7 @@
     const shieldDots = vectors
       .map((v, idx) => {
         const pt = polarToCartesian(cx, cy, (v.shield / 100) * maxR, angles[idx]);
-        return `<rect x="${(pt.x - 2.5).toFixed(1)}" y="${(pt.y - 2.5).toFixed(1)}" width="5" height="5" fill="#10B981" stroke="#0B0D11" stroke-width="1" />`;
+        return `<rect x="${(pt.x - 2.5).toFixed(1)}" y="${(pt.y - 2.5).toFixed(1)}" width="5" height="5" fill="#1B6B4F" stroke="#FFFFFF" stroke-width="1.2" />`;
       })
       .join('');
 
@@ -485,7 +485,7 @@
     ]
       .map(
         (l) =>
-          `<text x="${l.x}" y="${l.y}" text-anchor="${l.anchor}" fill="#9CA3AF" font-size="10" font-family="monospace" font-weight="600">${l.text}</text>`
+          `<text x="${l.x}" y="${l.y}" text-anchor="${l.anchor}" fill="#5E5A52" font-size="10" font-family="monospace" font-weight="600">${l.text}</text>`
       )
       .join('');
 
@@ -493,8 +493,8 @@
       <svg viewBox="0 0 250 230" width="246" height="226" role="img" aria-label="4-Vector Privacy Threat Radar">
         ${gridRings.join('')}
         ${axes.join('')}
-        <polygon points="${polyPoints('naive')}" fill="rgba(239,68,68,0.15)" stroke="#EF4444" stroke-width="1.5" />
-        <polygon points="${polyPoints('shield')}" fill="rgba(16,185,129,0.2)" stroke="#10B981" stroke-width="1.8" />
+        <polygon points="${polyPoints('naive')}" fill="rgba(185,56,44,0.12)" stroke="#B9382C" stroke-width="1.6" />
+        <polygon points="${polyPoints('shield')}" fill="rgba(27,107,79,0.16)" stroke="#1B6B4F" stroke-width="2" />
         ${shieldDots}
         ${labels}
       </svg>
