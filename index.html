@@ -3,112 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShieldLens BNB — Onchain Privacy &amp; Compliance Studio</title>
+  <title>ShieldLens BNB — Onchain Privacy &amp; Compliance Terminal</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 2L20.5 5.4V11.8C20.5 16.9 16.9 20.6 12 22C7.1 20.6 3.5 16.9 3.5 11.8V5.4L12 2Z' fill='%2312151C' stroke='%23D99B07' stroke-width='1.8'/%3E%3Cpolygon points='12,6.5 16.5,11 12,15.5 7.5,11' fill='none' stroke='%23F3F4F6' stroke-width='1.4'/%3E%3Crect x='10.75' y='9.75' width='2.5' height='2.5' fill='%23D99B07'/%3E%3C/svg%3E"
+  />
   <meta
     name="description"
-    content="ShieldLens BNB: Interactive AnomaPay ARM Shielded Intent Studio, Leakage X-Ray, Dual-Tree ASP Compliance & AES-256-GCM View-Key Verifier, and Live BSC Zama ERC-7984 & 0xbow Privacy Pools v2 RPC Inspector."
+    content="ShieldLens BNB: Institutional AnomaPay ARM Shielded Intent Studio, Leakage X-Ray, Dual-Tree ASP Compliance & AES-256-GCM View-Key Verifier, and Live BSC Zama ERC-7984 & 0xbow Privacy Pools v2 RPC Inspector."
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-gold"></div>
-    <div class="ambient-orb orb-cyan"></div>
-    <div class="ambient-grid"></div>
-  </div>
-
   <!-- ====================================================================== -->
-  <!-- Top Sticky Studio Header                                               -->
+  <!-- Institutional Top Navigation Bar                                       -->
   <!-- ====================================================================== -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 44 44" width="40" height="40" fill="none">
-            <defs>
-              <linearGradient id="shieldGrad" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F0B90B" />
-                <stop offset="55%" stop-color="#F8D34A" />
-                <stop offset="100%" stop-color="#00E5FF" />
-              </linearGradient>
-              <linearGradient id="lensGrad" x1="12" y1="12" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.95" />
-                <stop offset="100%" stop-color="#F0B90B" stop-opacity="0.9" />
-              </linearGradient>
-            </defs>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
             <path
-              d="M22 3L37 9.2V21.5C37 31.1 30.6 38.4 22 41C13.4 38.4 7 31.1 7 21.5V9.2L22 3Z"
-              fill="rgba(13, 19, 34, 0.92)"
-              stroke="url(#shieldGrad)"
-              stroke-width="2"
+              d="M12 2L20.5 5.4V11.8C20.5 16.9 16.9 20.6 12 22C7.1 20.6 3.5 16.9 3.5 11.8V5.4L12 2Z"
+              fill="#12151C"
+              stroke="#D99B07"
+              stroke-width="1.6"
             />
-            <polygon points="22,11 30,19 22,27 14,19" fill="none" stroke="#F0B90B" stroke-width="1.8" />
-            <circle cx="22" cy="19" r="3.4" fill="url(#lensGrad)" />
-            <path d="M14 29.5C16.8 31.6 19.3 32.8 22 33.6C24.7 32.8 27.2 31.6 30 29.5" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round" />
+            <polygon points="12,6.5 16.5,11 12,15.5 7.5,11" fill="none" stroke="#F3F4F6" stroke-width="1.3" />
+            <rect x="10.75" y="9.75" width="2.5" height="2.5" fill="#D99B07" />
           </svg>
         </div>
-        <div class="brand-text">
-          <div class="brand-title-row">
-            <h1>ShieldLens <span class="accent-gold">BNB</span></h1>
-            <span class="track-pill">AnomaPay ($10K) · BNB Chain Privacy Hackathon</span>
-          </div>
-          <p class="brand-subtitle">
-            ARM Shielded Intents · Leakage X-Ray · Dual-Tree ASP &amp; AES-256-GCM View Keys · Live BSC Zama &amp; 0xbow Inspector
-          </p>
-        </div>
+        <h1 class="brand-wordmark">ShieldLens <span class="brand-chain">BNB</span></h1>
       </div>
 
-      <div class="header-provenance" aria-label="Verification Provenance Status">
-        <button id="header-rpc-pill" class="prov-badge prov-rpc clickable" type="button" title="Jump to Live BSC Protocol Inspector">
-          <span class="pulse-dot"></span>
-          <span class="prov-label">ON-CHAIN VERIFIED RPC</span>
-          <span id="header-rpc-blocks" class="prov-meta">Probing BSC…</span>
-        </button>
-        <div class="prov-badge prov-sim" title="All ARM proofs, Merkle trees, and AES-256-GCM run locally via browser WebCrypto and BigInt">
-          <span class="sim-dot"></span>
-          <span class="prov-label">IN-BROWSER CRYPTO SIMULATION</span>
-          <span class="prov-meta">WebCrypto · 256-bit Safe Prime</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Primary Navigation Tabs -->
-    <nav class="tab-bar" role="tablist" aria-label="ShieldLens Studio Modules">
-      <div class="tab-bar-inner">
+      <!-- Primary Navigation Links -->
+      <nav class="tab-bar" role="tablist" aria-label="ShieldLens Terminal Modules">
         <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-intent" data-tab="tab-intent" id="btn-tab-intent" type="button">
-          <span class="tab-num">01</span>
-          <span class="tab-copy">
-            <span class="tab-title">ARM Shielded Intent Studio</span>
-            <span class="tab-sub">AnomaPay · Pedersen Delta Proofs</span>
-          </span>
-          <span class="mini-tag tag-sim">SIM</span>
+          ARM Intent Studio
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-xray" data-tab="tab-xray" id="btn-tab-xray" type="button">
-          <span class="tab-num">02</span>
-          <span class="tab-copy">
-            <span class="tab-title">Leakage X-Ray</span>
-            <span class="tab-sub">Naive BEP-20 vs ShieldLens</span>
-          </span>
-          <span class="mini-tag tag-sim">SIM</span>
+          Leakage X-Ray
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-asp" data-tab="tab-asp" id="btn-tab-asp" type="button">
-          <span class="tab-num">03</span>
-          <span class="tab-copy">
-            <span class="tab-title">ASP Compliance &amp; View-Key</span>
-            <span class="tab-sub">Privacy Pools v2 + Zama Audit</span>
-          </span>
-          <span class="mini-tag tag-sim">SIM</span>
+          ASP &amp; View-Key
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-rpc" data-tab="tab-rpc" id="btn-tab-rpc" type="button">
-          <span class="tab-num">04</span>
-          <span class="tab-copy">
-            <span class="tab-title">Live BSC Protocol Inspector</span>
-            <span class="tab-sub">Zama ERC-7984 &amp; 0xbow Mainnet</span>
-          </span>
-          <span class="mini-tag tag-rpc" id="nav-rpc-tag">LIVE RPC</span>
+          BSC Protocol Inspector
+          <span class="nav-rpc-suffix is-live" id="nav-rpc-tag">RPC</span>
+        </button>
+      </nav>
+
+      <!-- Plain Monospace Network Readout -->
+      <div class="header-provenance" aria-label="BSC Network Telemetry">
+        <button id="header-rpc-pill" class="net-readout is-live clickable" type="button" title="Open Live BSC Protocol Inspector">
+          <span class="pulse-dot"></span>
+          <span class="prov-label">BSC RPC</span>
+          <span id="header-rpc-blocks" class="prov-meta">Probing BSC…</span>
         </button>
       </div>
-    </nav>
+    </div>
   </header>
 
   <main class="studio-main">
@@ -117,31 +71,37 @@
     <!-- ==================================================================== -->
     <section id="tab-intent" class="tab-panel active" role="tabpanel" aria-labelledby="btn-tab-intent">
       <div class="section-header">
-        <div>
-          <div class="section-title-row">
-            <h2>ARM Shielded Intent Studio <span class="muted-paren">(AnomaPay)</span></h2>
-            <span class="prov-badge prov-sim"><span class="sim-dot"></span>IN-BROWSER CRYPTO SIMULATION</span>
+        <div class="section-heading-block">
+          <div class="section-eyebrow">
+            <span class="prov-inline prov-sim">
+              <span class="sim-dot"></span>IN-BROWSER CRYPTO SIMULATION
+            </span>
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            <span class="eyebrow-meta">ANOMAPAY ARM · 256-BIT SAFE PRIME PEDERSEN · LOCAL WEBCRYPTO</span>
           </div>
+          <h2>ARM Shielded Intent Studio <span class="muted-paren">(AnomaPay)</span></h2>
           <p class="section-desc">
-            Construct confidential multi-recipient BNB Chain intents using genuine browser BigInt 256-bit safe-prime Pedersen commitments
+            Construct confidential multi-recipient BNB Chain intents using browser BigInt 256-bit safe-prime Pedersen commitments
             (<code class="inline-code">C = g^v · h^r mod p</code>), WebCrypto SHA-256 nullifiers, and Fiat-Shamir Schnorr delta proofs.
-            <strong>Not broadcast on-chain</strong> — runs 100% locally in your browser.
+            Executed locally — not broadcast on-chain.
           </p>
         </div>
         <div class="preset-bar" aria-label="Intent Presets">
-          <span class="preset-label">Presets:</span>
-          <button class="btn btn-chip active" data-preset="payroll" type="button">DAO Monthly Payroll (5 Recipients)</button>
-          <button class="btn btn-chip" data-preset="otc" type="button">Confidential OTC Swap</button>
-          <button class="btn btn-chip" data-preset="grants" type="button">Treasury Grant Split</button>
+          <span class="preset-label">Presets</span>
+          <div class="segmented-group">
+            <button class="btn btn-chip active" data-preset="payroll" type="button">DAO Payroll (5)</button>
+            <button class="btn btn-chip" data-preset="otc" type="button">Confidential OTC</button>
+            <button class="btn btn-chip" data-preset="grants" type="button">Treasury Grants</button>
+          </div>
         </div>
       </div>
 
       <div class="grid-2col intent-grid">
         <!-- Left: Intent Composer -->
-        <div class="card glass">
+        <div class="card">
           <div class="card-header">
             <div>
-              <h3>1. Intent Builder &amp; Resource Allocation</h3>
+              <h3>01 / Intent Builder &amp; Resource Allocation</h3>
               <p class="card-sub">Edit recipients or amounts below, then compile a live Pedersen-balanced ARM shielded intent.</p>
             </div>
             <span class="badge-gold" id="intent-asset-pill">cUSDC (ERC-7984)</span>
@@ -162,7 +122,7 @@
             </label>
             <label class="field">
               <span>Treasury Note Balance</span>
-              <input id="intent-treasury" type="number" min="0" step="0.01" value="40000" />
+              <input id="intent-treasury" type="number" class="mono" min="0" step="0.01" value="40000" />
             </label>
           </div>
 
@@ -178,7 +138,7 @@
           </div>
 
           <div class="table-header-row">
-            <h4>Recipient Output Notes (<span id="recipient-count">5</span>)</h4>
+            <h4>Recipient Output Notes (<span id="recipient-count" class="mono">5</span>)</h4>
             <button id="btn-add-recipient" class="btn btn-ghost-sm" type="button">+ Add Recipient</button>
           </div>
 
@@ -208,7 +168,7 @@
             </div>
             <div class="balance-stat">
               <span class="stat-k">Auto Shielded Change</span>
-              <span class="stat-v mono accent-cyan" id="stat-change-total">—</span>
+              <span class="stat-v mono" id="stat-change-total">—</span>
             </div>
           </div>
 
@@ -226,16 +186,16 @@
         </div>
 
         <!-- Right: Live Proof Inspector -->
-        <div class="card glass proof-panel">
+        <div class="card proof-panel">
           <div class="card-header">
             <div>
-              <h3>2. Live Homomorphic Delta Proof &amp; ARM State</h3>
-              <p class="card-sub">Mathematically proves value conservation without revealing a single amount.</p>
+              <h3>02 / Live Homomorphic Delta Proof &amp; ARM State</h3>
+              <p class="card-sub">Proves value conservation mathematically without revealing any recipient amount.</p>
             </div>
             <span class="mono-pill" id="compile-latency-pill">0.0 ms</span>
           </div>
 
-          <!-- Homomorphic Verification Hero Banner -->
+          <!-- Homomorphic Verification Banner -->
           <div id="delta-status-box" class="delta-box status-verified">
             <div class="delta-top">
               <div class="delta-title-wrap">
@@ -264,7 +224,7 @@
                 <code class="eq-val copyable" id="eq-delta" data-copy="">—</code>
               </div>
               <div class="eq-item">
-                <span class="eq-label">Schnorr Proof Check (h^s == R · (C_in/C_out)^e)</span>
+                <span class="eq-label">Schnorr Check (h^s == R · (C_in/C_out)^e)</span>
                 <code class="eq-val" id="eq-schnorr">—</code>
               </div>
             </div>
@@ -293,7 +253,7 @@
           <!-- Resource Commitments & Nullifiers Ledger -->
           <div class="table-header-row mt-12">
             <h4>Shielded Resource Commitments &amp; Nullifiers</h4>
-            <span class="muted-hint">Click any hash to copy</span>
+            <span class="muted-hint">Click any digest to copy</span>
           </div>
           <div class="table-wrap resource-scroll">
             <table class="data-table mono-table">
@@ -318,21 +278,25 @@
     <!-- ==================================================================== -->
     <section id="tab-xray" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-xray">
       <div class="section-header">
-        <div>
-          <div class="section-title-row">
-            <h2>Leakage X-Ray <span class="muted-paren">(Naive BEP-20 vs ShieldLens)</span></h2>
-            <span class="prov-badge prov-sim"><span class="sim-dot"></span>IN-BROWSER CRYPTO SIMULATION</span>
+        <div class="section-heading-block">
+          <div class="section-eyebrow">
+            <span class="prov-inline prov-sim">
+              <span class="sim-dot"></span>IN-BROWSER CRYPTO SIMULATION
+            </span>
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            <span class="eyebrow-meta">4-VECTOR ON-CHAIN ADVERSARY INFERENCE MODEL</span>
           </div>
+          <h2>Leakage X-Ray <span class="muted-paren">(Naive BEP-20 vs ShieldLens)</span></h2>
           <p class="section-desc">
-            Inspect exactly what public BscScan indexers, MEV searchers, and wallet graph trackers harvest from a standard BEP-20 transfer
+            Inspect what public BscScan indexers, MEV searchers, and wallet graph trackers harvest from a standard BEP-20 transfer
             versus your compiled ShieldLens ARM + ERC-7984 shielded payload.
           </p>
         </div>
         <div class="defense-toggles" aria-label="Toggle ShieldLens Privacy Defenses">
-          <span class="preset-label">Active Defenses:</span>
+          <span class="preset-label">Active Defenses</span>
           <label class="toggle-chip">
             <input type="checkbox" id="def-amounts" checked />
-            <span>Pedersen Hidden Amounts</span>
+            <span>Pedersen Amounts</span>
           </label>
           <label class="toggle-chip">
             <input type="checkbox" id="def-stealth" checked />
@@ -340,11 +304,11 @@
           </label>
           <label class="toggle-chip">
             <input type="checkbox" id="def-timing" checked />
-            <span>Batch Timing Jitter</span>
+            <span>Timing Jitter</span>
           </label>
           <label class="toggle-chip">
             <input type="checkbox" id="def-relayer" checked />
-            <span>Relayer / Gas Abstraction</span>
+            <span>Gas Abstraction</span>
           </label>
         </div>
       </div>
@@ -352,26 +316,26 @@
       <!-- Visual Analytics Row -->
       <div class="grid-2col xray-viz-grid">
         <!-- Privacy Exposure Gauge -->
-        <div class="card glass">
+        <div class="card">
           <div class="card-header">
             <div>
-              <h3>Privacy Exposure Gauge</h3>
-              <p class="card-sub">Composite adversary inference score across all 4 BNB Chain threat vectors (lower is safer).</p>
+              <h3>01 / Privacy Exposure Index</h3>
+              <p class="card-sub">Composite adversary inference score across 4 BNB Chain threat vectors (lower is safer).</p>
             </div>
-            <span class="badge-cyan" id="xray-reduction-pill">−88 pts (−93.6%)</span>
+            <span class="badge-emerald" id="xray-reduction-pill">−88 pts (−93.6%)</span>
           </div>
           <div class="gauge-stage">
             <div id="xray-gauge-svg" class="svg-host"></div>
             <div class="gauge-comparison-strip">
               <div class="score-box score-danger">
                 <span class="score-label">Naive BEP-20 Transfer</span>
-                <span class="score-big" id="xray-naive-score">94<small>/100</small></span>
+                <span class="score-big mono" id="xray-naive-score">94<small>/100</small></span>
                 <span class="score-tag danger">EXPOSED</span>
               </div>
               <div class="score-arrow" aria-hidden="true">→</div>
               <div class="score-box score-safe" id="xray-shield-box">
                 <span class="score-label">ShieldLens ARM + ERC-7984</span>
-                <span class="score-big" id="xray-shield-score">6<small>/100</small></span>
+                <span class="score-big mono" id="xray-shield-score">6<small>/100</small></span>
                 <span class="score-tag safe" id="xray-shield-tag">SHIELDED</span>
               </div>
             </div>
@@ -379,15 +343,15 @@
         </div>
 
         <!-- 4-Vector Radar + Bars -->
-        <div class="card glass">
+        <div class="card">
           <div class="card-header">
             <div>
-              <h3>4-Vector Threat Breakdown</h3>
-              <p class="card-sub">Toggle defenses above to see how each cryptographic layer neutralizes on-chain leakage.</p>
+              <h3>02 / 4-Vector Threat Decomposition</h3>
+              <p class="card-sub">Toggle cryptographic layers above to observe real-time leakage neutralization.</p>
             </div>
             <div class="legend-inline">
               <span class="leg-item"><i class="leg-dot dot-danger"></i>Naive BEP-20</span>
-              <span class="leg-item"><i class="leg-dot dot-cyan"></i>ShieldLens</span>
+              <span class="leg-item"><i class="leg-dot dot-green"></i>ShieldLens</span>
             </div>
           </div>
           <div class="radar-split">
@@ -399,22 +363,22 @@
 
       <!-- Side-by-Side Trace Diff -->
       <div class="grid-2col mt-16">
-        <div class="card glass trace-card trace-naive">
+        <div class="card trace-card trace-naive">
           <div class="card-header">
             <div>
-              <h3>Naive BEP-20 · BscScan Public Trace</h3>
-              <p class="card-sub">Plaintext ERC-20/BEP-20 <code class="inline-code">Transfer(address,address,uint256)</code> logs visible forever.</p>
+              <h3>Naive BEP-20 · Public BscScan Event Trace</h3>
+              <p class="card-sub">Plaintext <code class="inline-code">Transfer(address,address,uint256)</code> logs permanently exposed on-chain.</p>
             </div>
             <span class="status-pill danger">94/100 EXPOSED</span>
           </div>
           <div id="xray-naive-trace" class="trace-stream"></div>
         </div>
 
-        <div class="card glass trace-card trace-shielded">
+        <div class="card trace-card trace-shielded">
           <div class="card-header">
             <div>
               <h3>ShieldLens · Shielded ARM Intent Payload</h3>
-              <p class="card-sub">Live payload derived from your Tab 1 compiled intent + AES-256-GCM audit blob.</p>
+              <p class="card-sub">Live payload derived from Tab 1 compiled intent and AES-256-GCM audit ciphertext.</p>
             </div>
             <span class="status-pill verified" id="xray-payload-badge">6/100 SHIELDED</span>
           </div>
@@ -428,14 +392,18 @@
     <!-- ==================================================================== -->
     <section id="tab-asp" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-asp">
       <div class="section-header">
-        <div>
-          <div class="section-title-row">
-            <h2>ASP Compliance &amp; Auditor View-Key <span class="muted-paren">(Privacy Pools + Zama)</span></h2>
-            <span class="prov-badge prov-sim"><span class="sim-dot"></span>IN-BROWSER CRYPTO SIMULATION</span>
+        <div class="section-heading-block">
+          <div class="section-eyebrow">
+            <span class="prov-inline prov-sim">
+              <span class="sim-dot"></span>IN-BROWSER CRYPTO SIMULATION
+            </span>
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            <span class="eyebrow-meta">0XBOW DUAL-TREE ASP MERKLE + WEBCRYPTO AES-256-GCM</span>
           </div>
+          <h2>ASP Compliance &amp; Auditor View-Key <span class="muted-paren">(Privacy Pools + Zama)</span></h2>
           <p class="section-desc">
-            Compliant privacy without surveillance: prove membership in BOTH the permissionless Global Deposit Tree and the
-            <strong>0xbow-style ASP Clean Association Set</strong> using real SHA-256 Merkle proofs, plus real WebCrypto
+            Compliant privacy without mass surveillance: prove membership in both the permissionless Global Deposit Tree and the
+            <strong>0xbow-style ASP Clean Association Set</strong> using SHA-256 Merkle proofs, paired with WebCrypto
             <strong>AES-256-GCM</strong> selective disclosure for authorized auditors.
           </p>
         </div>
@@ -447,11 +415,11 @@
 
       <div class="grid-2col asp-grid">
         <!-- Left: Dual-Tree ASP Compliance Verifier -->
-        <div class="card glass">
+        <div class="card">
           <div class="card-header">
             <div>
-              <h3>1. Dual-Tree ASP Pool Verification</h3>
-              <p class="card-sub">Click any deposit row to execute live dual SHA-256 Merkle inclusion verification.</p>
+              <h3>01 / Dual-Tree ASP Pool Verification</h3>
+              <p class="card-sub">Select any deposit row to execute live dual SHA-256 Merkle inclusion verification.</p>
             </div>
             <span class="badge-gold" id="asp-pool-counts">6 Clean · 2 Flagged</span>
           </div>
@@ -473,7 +441,7 @@
                 <tr>
                   <th>Deposit</th>
                   <th>Source Label</th>
-                  <th>Amount</th>
+                  <th class="num">Amount</th>
                   <th>Commitment</th>
                   <th>ASP Policy</th>
                 </tr>
@@ -487,11 +455,11 @@
         </div>
 
         <!-- Right: AES-256-GCM Selective Disclosure Auditor View-Key -->
-        <div class="card glass">
+        <div class="card">
           <div class="card-header">
             <div>
-              <h3>2. AES-256-GCM Auditor View-Key Disclosure</h3>
-              <p class="card-sub">Genuine WebCrypto <code class="inline-code">AES-GCM (256-bit key · 128-bit auth tag)</code> over your active intent.</p>
+              <h3>02 / AES-256-GCM Auditor View-Key Disclosure</h3>
+              <p class="card-sub">WebCrypto <code class="inline-code">AES-GCM (256-bit key · 128-bit auth tag)</code> over the active shielded intent.</p>
             </div>
             <button id="btn-rotate-key" class="btn btn-ghost-sm" type="button">Rotate 256-bit Key</button>
           </div>
@@ -499,7 +467,7 @@
           <div class="key-panel">
             <div class="key-row">
               <span class="anchor-k">Authorized Auditor View Key (256-bit Raw Hex)</span>
-              <span class="muted-hint" id="viewkey-fp">FP: —</span>
+              <span class="muted-hint mono" id="viewkey-fp">FP: —</span>
             </div>
             <div class="key-input-wrap">
               <input id="viewkey-input" type="text" class="mono-input" spellcheck="false" aria-label="Auditor View Key Hex" />
@@ -526,7 +494,7 @@
           </div>
 
           <div class="action-bar mt-12">
-            <button id="btn-decrypt-valid" class="btn btn-cyan" type="button">
+            <button id="btn-decrypt-valid" class="btn btn-gold" type="button">
               Decrypt with Authorized View Key
             </button>
             <button id="btn-decrypt-wrong" class="btn btn-danger" type="button">
@@ -544,14 +512,18 @@
     <!-- ==================================================================== -->
     <section id="tab-rpc" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-rpc">
       <div class="section-header">
-        <div>
-          <div class="section-title-row">
-            <h2>Live BSC Privacy Protocol Inspector</h2>
-            <span id="rpc-tab-badge" class="prov-badge prov-rpc"><span class="pulse-dot"></span>ON-CHAIN VERIFIED RPC</span>
+        <div class="section-heading-block">
+          <div class="section-eyebrow">
+            <span id="rpc-tab-badge" class="prov-inline prov-rpc">
+              <span class="pulse-dot"></span>ON-CHAIN VERIFIED RPC
+            </span>
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            <span class="eyebrow-meta">READ-ONLY JSON-RPC · ZAMA ERC-7984 (CHAIN 97) &amp; 0XBOW PRIVACY POOLS V2 (CHAIN 56)</span>
           </div>
+          <h2>Live BSC Privacy Protocol Inspector</h2>
           <p class="section-desc">
-            Direct browser JSON-RPC verification against official BNB Chain nodes (<code class="inline-code">data-seed-prebsc-1-s1.bnbchain.org:8545</code>
-            &amp; <code class="inline-code">bsc-dataseed.bnbchain.org</code>) checking live block height, deployed bytecode, EIP-1967 proxy implementations,
+            Direct browser JSON-RPC verification against official BNB Chain endpoints (<code class="inline-code">data-seed-prebsc-1-s1.bnbchain.org:8545</code>
+            &amp; <code class="inline-code">bsc-dataseed.bnbchain.org</code>) verifying block height, deployed bytecode, EIP-1967 proxies,
             and ERC-7984 / BEP-20 contract metadata.
           </p>
         </div>
@@ -567,31 +539,31 @@
 
       <!-- Network Cards -->
       <div class="grid-2col mb-16" id="rpc-networks-grid">
-        <div class="card glass net-card" id="net-card-testnet">
+        <div class="card net-card" id="net-card-testnet">
           <div class="card-header">
             <div>
-              <h3>BSC Testnet · Zama ERC-7984</h3>
+              <h3>BSC Testnet (Chain 97) · Zama ERC-7984</h3>
               <p class="card-sub mono">https://data-seed-prebsc-1-s1.bnbchain.org:8545</p>
             </div>
-            <span class="prov-badge prov-rpc" id="net-badge-testnet">PROBING…</span>
+            <span class="prov-inline prov-rpc" id="net-badge-testnet">PROBING…</span>
           </div>
           <div class="net-metrics" id="net-metrics-testnet"></div>
         </div>
 
-        <div class="card glass net-card" id="net-card-mainnet">
+        <div class="card net-card" id="net-card-mainnet">
           <div class="card-header">
             <div>
-              <h3>BNB Smart Chain Mainnet · 0xbow Privacy Pools v2</h3>
+              <h3>BNB Smart Chain Mainnet (Chain 56) · 0xbow Privacy Pools v2</h3>
               <p class="card-sub mono">https://bsc-dataseed.bnbchain.org</p>
             </div>
-            <span class="prov-badge prov-rpc" id="net-badge-mainnet">PROBING…</span>
+            <span class="prov-inline prov-rpc" id="net-badge-mainnet">PROBING…</span>
           </div>
           <div class="net-metrics" id="net-metrics-mainnet"></div>
         </div>
       </div>
 
       <!-- Contracts Verification Matrix -->
-      <div class="card glass">
+      <div class="card">
         <div class="card-header">
           <div>
             <h3>Verified On-Chain Privacy Contracts (5 Deployed Targets)</h3>
@@ -603,11 +575,11 @@
       </div>
 
       <!-- Audit JSON Preview -->
-      <div class="card glass mt-16">
+      <div class="card mt-16">
         <div class="card-header">
           <div>
-            <h3>Combined Audit Report Preview (Clear Provenance Separation)</h3>
-            <p class="card-sub">Separates <code class="inline-code">onChainVerifiedRpc</code> from <code class="inline-code">inBrowserCryptoSimulation</code> — secret keys redacted on export.</p>
+            <h3>Combined Audit Report Preview (Provenance Separated)</h3>
+            <p class="card-sub">Separates <code class="inline-code">onChainVerifiedRpc</code> from <code class="inline-code">inBrowserCryptoSimulation</code> — secret view keys redacted on export.</p>
           </div>
           <button id="btn-copy-audit" class="btn btn-ghost-sm" type="button">Copy JSON</button>
         </div>
@@ -619,11 +591,11 @@
   <footer class="studio-footer">
     <div class="footer-inner">
       <div class="footer-left">
-        <strong>ShieldLens BNB</strong> · Zero-Build-Step, Zero-CDN Web Cryptography Studio · BNB Chain Privacy Hackathon (AnomaPay Track)
+        <strong class="footer-brand">ShieldLens BNB</strong> · Zero-Dependency Privacy &amp; Compliance Intelligence Terminal · BNB Chain Privacy Hackathon (AnomaPay + Privacy Pools)
       </div>
       <div class="footer-right">
-        <span class="dot-legend"><i class="leg-dot dot-green"></i>Live BSC JSON-RPC (Read-Only Verification)</span>
-        <span class="dot-legend"><i class="leg-dot dot-cyan"></i>Client-Side WebCrypto &amp; BigInt Simulation (Never Broadcast)</span>
+        <span class="dot-legend"><i class="leg-dot dot-green"></i>Live BSC JSON-RPC (Read-Only)</span>
+        <span class="dot-legend"><i class="leg-dot dot-gold"></i>Client-Side WebCrypto &amp; BigInt Simulation (Never Broadcast)</span>
       </div>
     </div>
   </footer>
