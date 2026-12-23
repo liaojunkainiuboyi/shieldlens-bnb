@@ -322,7 +322,7 @@
             <strong>${escapeHtml(inp.label)}</strong>
             <div class="muted-hint">${escapeHtml(inp.kind)} · ${escapeHtml(inp.amountFormatted)} ${escapeHtml(intent.asset.split(' ')[0])}</div>
           </td>
-          <td class="mono-cell copyable" data-copy="${escapeHtml(inp.pedersenHex)}">${escapeHtml(C.shortHex(inp.pedersenHex, 12, 8))}</td>
+          <td class="mono-cell copyable" data-copy="${escapeHtml(inp.pedersenHex)}">${escapeHtml(C.shortHex(inp.pedersenHex, 10, 6))}</td>
           <td class="mono-cell copyable" data-copy="${escapeHtml(inp.nullifier)}">NF: ${escapeHtml(C.shortHex(inp.nullifier, 10, 6))}</td>
           <td><span class="status-pill cyan">CONSUMED</span></td>
         </tr>
@@ -338,7 +338,7 @@
             <strong>${escapeHtml(out.label)}</strong>
             <div class="muted-hint">${escapeHtml(out.role)} · ${escapeHtml(out.amountFormatted)} ${escapeHtml(intent.asset.split(' ')[0])}${tam ? ' <strong class="accent-danger">(+1 wei FORGED)</strong>' : ''}</div>
           </td>
-          <td class="mono-cell copyable" data-copy="${escapeHtml(out.pedersenHex)}">${escapeHtml(C.shortHex(out.pedersenHex, 12, 8))}</td>
+          <td class="mono-cell copyable" data-copy="${escapeHtml(out.pedersenHex)}">${escapeHtml(C.shortHex(out.pedersenHex, 10, 6))}</td>
           <td class="mono-cell copyable" data-copy="${escapeHtml(out.commitment)}">CM: ${escapeHtml(C.shortHex(out.commitment, 10, 6))}</td>
           <td>${tam ? '<span class="status-pill danger">TAMPERED</span>' : '<span class="status-pill verified">CREATED</span>'}</td>
         </tr>
@@ -409,53 +409,42 @@
 
     const naiveEnd = -90 + (naiveScore / 100) * 180;
     const shieldEnd = -90 + (shieldScore / 100) * 180;
-    const shieldColor = shieldScore <= 20 ? '#00E5FF' : shieldScore <= 55 ? '#F59E0B' : '#F43F5E';
+    const shieldColor = shieldScore <= 20 ? '#10B981' : shieldScore <= 55 ? '#D99B07' : '#EF4444';
 
     const needlePt = polarToCartesian(cx, cy, rInner - 8, shieldEnd);
 
     return `
       <svg viewBox="0 0 380 178" width="100%" style="max-width:410px;height:auto;" role="img" aria-label="Privacy Exposure Gauge: Naive ${naiveScore}/100 vs ShieldLens ${shieldScore}/100">
-        <defs>
-          <linearGradient id="naiveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#F59E0B" />
-            <stop offset="100%" stop-color="#F43F5E" />
-          </linearGradient>
-          <linearGradient id="shieldArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#10B981" />
-            <stop offset="100%" stop-color="${shieldColor}" />
-          </linearGradient>
-        </defs>
-
         <!-- Background tracks -->
-        <path d="${describeArc(cx, cy, rOuter, -90, 90)}" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="14" stroke-linecap="round" />
-        <path d="${describeArc(cx, cy, rInner, -90, 90)}" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="14" stroke-linecap="round" />
+        <path d="${describeArc(cx, cy, rOuter, -90, 90)}" fill="none" stroke="#1E2330" stroke-width="12" stroke-linecap="butt" />
+        <path d="${describeArc(cx, cy, rInner, -90, 90)}" fill="none" stroke="#181C26" stroke-width="12" stroke-linecap="butt" />
 
         <!-- Outer arc: Naive BEP-20 -->
-        <path d="${describeArc(cx, cy, rOuter, -90, naiveEnd)}" fill="none" stroke="url(#naiveGrad)" stroke-width="14" stroke-linecap="round" opacity="0.88" />
+        <path d="${describeArc(cx, cy, rOuter, -90, naiveEnd)}" fill="none" stroke="#EF4444" stroke-width="12" stroke-linecap="butt" opacity="0.88" />
 
         <!-- Inner arc: ShieldLens -->
-        <path d="${describeArc(cx, cy, rInner, -90, Math.max(-86, shieldEnd))}" fill="none" stroke="url(#shieldArcGrad)" stroke-width="14" stroke-linecap="round" />
+        <path d="${describeArc(cx, cy, rInner, -90, Math.max(-86, shieldEnd))}" fill="none" stroke="${shieldColor}" stroke-width="12" stroke-linecap="butt" />
 
         <!-- Scale ticks -->
-        <text x="48" y="164" fill="#34D399" font-size="10" font-family="monospace" font-weight="700">0 SAFE</text>
-        <text x="176" y="18" fill="#64748B" font-size="10" font-family="monospace" font-weight="700">50</text>
-        <text x="292" y="164" fill="#FB7185" font-size="10" font-family="monospace" font-weight="700">100 EXPOSED</text>
+        <text x="48" y="166" fill="#22C55E" font-size="10" font-family="monospace" font-weight="700">0 SAFE</text>
+        <text x="183" y="18" fill="#6B7280" font-size="10" font-family="monospace" font-weight="700">50</text>
+        <text x="292" y="166" fill="#F87171" font-size="10" font-family="monospace" font-weight="700">100 EXPOSED</text>
 
         <!-- Needle pointing to ShieldLens active exposure -->
-        <line x1="${cx}" y1="${cy}" x2="${needlePt.x.toFixed(1)}" y2="${needlePt.y.toFixed(1)}" stroke="${shieldColor}" stroke-width="2.6" stroke-linecap="round" />
-        <circle cx="${cx}" cy="${cy}" r="6" fill="#070B14" stroke="${shieldColor}" stroke-width="2.5" />
+        <line x1="${cx}" y1="${cy}" x2="${needlePt.x.toFixed(1)}" y2="${needlePt.y.toFixed(1)}" stroke="${shieldColor}" stroke-width="2.2" stroke-linecap="square" />
+        <circle cx="${cx}" cy="${cy}" r="4.5" fill="#0B0D11" stroke="${shieldColor}" stroke-width="2" />
 
         <!-- Center readout -->
-        <text x="${cx}" y="${cy - 28}" text-anchor="middle" fill="${shieldColor}" font-size="28" font-family="monospace" font-weight="800">${shieldScore}/100</text>
-        <text x="${cx}" y="${cy - 11}" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-weight="700" letter-spacing="1.2">SHIELDLENS EXPOSURE</text>
+        <text x="${cx}" y="${cy - 34}" text-anchor="middle" fill="${shieldColor}" font-size="26" font-family="monospace" font-weight="700">${shieldScore}/100</text>
+        <text x="${cx}" y="${cy - 17}" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="monospace" font-weight="600" letter-spacing="1.2">SHIELDLENS EXPOSURE</text>
       </svg>
     `;
   }
 
   function renderRadarSvg(vectors) {
-    const cx = 115;
+    const cx = 125;
     const cy = 115;
-    const maxR = 82;
+    const maxR = 76;
     const angles = [0, 90, 180, 270]; // Top, Right, Bottom, Left
 
     const gridRings = [0.25, 0.5, 0.75, 1.0].map((frac) => {
@@ -465,12 +454,12 @@
           return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
         })
         .join(' ');
-      return `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="1" />`;
+      return `<polygon points="${pts}" fill="none" stroke="#222733" stroke-width="1" />`;
     });
 
     const axes = angles.map((a) => {
       const pt = polarToCartesian(cx, cy, maxR, a);
-      return `<line x1="${cx}" y1="${cy}" x2="${pt.x.toFixed(1)}" y2="${pt.y.toFixed(1)}" stroke="rgba(148,163,184,0.18)" stroke-width="1" />`;
+      return `<line x1="${cx}" y1="${cy}" x2="${pt.x.toFixed(1)}" y2="${pt.y.toFixed(1)}" stroke="#262C3B" stroke-width="1" />`;
     });
 
     const polyPoints = (field) =>
@@ -484,28 +473,28 @@
     const shieldDots = vectors
       .map((v, idx) => {
         const pt = polarToCartesian(cx, cy, (v.shield / 100) * maxR, angles[idx]);
-        return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.5" fill="#00E5FF" stroke="#070B14" stroke-width="1.2" />`;
+        return `<rect x="${(pt.x - 2.5).toFixed(1)}" y="${(pt.y - 2.5).toFixed(1)}" width="5" height="5" fill="#10B981" stroke="#0B0D11" stroke-width="1" />`;
       })
       .join('');
 
     const labels = [
-      { text: 'Amount', x: cx, y: 18, anchor: 'middle' },
-      { text: 'Graph', x: 215, y: cy + 4, anchor: 'middle' },
-      { text: 'Timing', x: cx, y: 218, anchor: 'middle' },
-      { text: 'Relayer', x: 16, y: cy + 4, anchor: 'middle' },
+      { text: 'Amount', x: cx, y: 20, anchor: 'middle' },
+      { text: 'Graph', x: 226, y: cy + 4, anchor: 'middle' },
+      { text: 'Timing', x: cx, y: 214, anchor: 'middle' },
+      { text: 'Relayer', x: 24, y: cy + 4, anchor: 'middle' },
     ]
       .map(
         (l) =>
-          `<text x="${l.x}" y="${l.y}" text-anchor="${l.anchor}" fill="#94A3B8" font-size="10.5" font-weight="700">${l.text}</text>`
+          `<text x="${l.x}" y="${l.y}" text-anchor="${l.anchor}" fill="#9CA3AF" font-size="10" font-family="monospace" font-weight="600">${l.text}</text>`
       )
       .join('');
 
     return `
-      <svg viewBox="0 0 230 230" width="225" height="225" role="img" aria-label="4-Vector Privacy Threat Radar">
+      <svg viewBox="0 0 250 230" width="246" height="226" role="img" aria-label="4-Vector Privacy Threat Radar">
         ${gridRings.join('')}
         ${axes.join('')}
-        <polygon points="${polyPoints('naive')}" fill="rgba(244,63,94,0.22)" stroke="#F43F5E" stroke-width="1.8" />
-        <polygon points="${polyPoints('shield')}" fill="rgba(0,229,255,0.24)" stroke="#00E5FF" stroke-width="2" />
+        <polygon points="${polyPoints('naive')}" fill="rgba(239,68,68,0.15)" stroke="#EF4444" stroke-width="1.5" />
+        <polygon points="${polyPoints('shield')}" fill="rgba(16,185,129,0.2)" stroke="#10B981" stroke-width="1.8" />
         ${shieldDots}
         ${labels}
       </svg>
@@ -672,7 +661,7 @@
         <tr class="${rowClass}" data-dep-id="${escapeHtml(d.id)}">
           <td class="mono"><strong>${escapeHtml(d.id)}</strong><div class="muted-hint">${escapeHtml(d.depositor)}</div></td>
           <td>${escapeHtml(d.label)}<div class="muted-hint">${escapeHtml(d.timestamp)}</div></td>
-          <td class="mono">${escapeHtml(d.amount)}</td>
+          <td class="mono num">${escapeHtml(d.amount)}</td>
           <td class="mono-cell">${escapeHtml(C.shortHex(d.commitment, 10, 6))}</td>
           <td><span class="status-pill ${isClean ? 'verified' : 'danger'}">${isClean ? 'CLEAN' : 'FLAGGED'}</span></td>
         </tr>`;
@@ -899,19 +888,19 @@
     const navTag = $('nav-rpc-tag');
 
     if (report.allLive) {
-      headerPill.className = 'prov-badge prov-rpc clickable';
-      headerPill.querySelector('.prov-label').textContent = 'ON-CHAIN VERIFIED RPC';
-      tabBadge.className = 'prov-badge prov-rpc';
+      headerPill.className = 'net-readout is-live clickable';
+      headerPill.querySelector('.prov-label').textContent = 'BSC RPC LIVE';
+      tabBadge.className = 'prov-inline prov-rpc';
       tabBadge.innerHTML = '<span class="pulse-dot"></span>ON-CHAIN VERIFIED RPC';
-      navTag.className = 'mini-tag tag-rpc';
-      navTag.textContent = 'LIVE RPC';
+      navTag.className = 'nav-rpc-suffix is-live';
+      navTag.textContent = 'LIVE';
     } else {
-      headerPill.className = 'prov-badge prov-snapshot clickable';
-      headerPill.querySelector('.prov-label').textContent = report.anyLive ? 'PARTIAL LIVE RPC' : 'VERIFIED RPC SNAPSHOT';
-      tabBadge.className = 'prov-badge prov-snapshot';
+      headerPill.className = 'net-readout is-snapshot clickable';
+      headerPill.querySelector('.prov-label').textContent = report.anyLive ? 'BSC RPC PARTIAL' : 'BSC SNAPSHOT';
+      tabBadge.className = 'prov-inline prov-snapshot';
       tabBadge.innerHTML = `<span class="pulse-dot"></span>${escapeHtml(report.provenance)}`;
-      navTag.className = 'mini-tag tag-snap';
-      navTag.textContent = 'SNAPSHOT';
+      navTag.className = 'nav-rpc-suffix is-snapshot';
+      navTag.textContent = 'SNAP';
     }
 
     $('header-rpc-blocks').textContent = `T:${tn.blockNumber.toLocaleString()} · M:${mn.blockNumber.toLocaleString()}`;
@@ -922,7 +911,7 @@
     // Render Network Cards
     const renderNetCard = (net, badgeId, metricsId) => {
       const b = $(badgeId);
-      b.className = `prov-badge ${net.isLive ? 'prov-rpc' : 'prov-snapshot'}`;
+      b.className = `prov-inline ${net.isLive ? 'prov-rpc' : 'prov-snapshot'}`;
       b.innerHTML = `<span class="pulse-dot"></span>${escapeHtml(net.provenance)}`;
 
       $(metricsId).innerHTML = `
@@ -936,7 +925,7 @@
         </div>
         <div class="net-metric">
           <span class="k">RPC Latency</span>
-          <span class="v accent-cyan">${net.latencyMs !== null ? `${net.latencyMs} ms` : 'Snapshot'}</span>
+          <span class="v accent-emerald">${net.latencyMs !== null ? `${net.latencyMs} ms` : 'Snapshot'}</span>
         </div>
         <div class="net-metric">
           <span class="k">Block UTC</span>
@@ -983,12 +972,12 @@
               <div class="contract-name">${escapeHtml(ct.name)} <span class="muted-hint">· ${netTag}</span></div>
               <div class="contract-proto">${escapeHtml(ct.protocol)} — ${escapeHtml(ct.role)}</div>
             </div>
-            <span class="status-pill ${ct.isLive ? 'verified' : 'cyan'}">${ct.deployed ? (ct.isLive ? 'LIVE VERIFIED' : 'SNAPSHOT') : 'NO CODE'}</span>
+            <span class="status-pill ${ct.isLive ? 'verified' : 'gold'}">${ct.deployed ? (ct.isLive ? 'LIVE VERIFIED' : 'SNAPSHOT') : 'NO CODE'}</span>
           </div>
 
           <div class="contract-addr-row">
             <code class="contract-addr copyable" data-copy="${escapeHtml(ct.address)}">${escapeHtml(ct.address)}</code>
-            <a class="ext-link" href="${escapeHtml(ct.explorerUrl)}" target="_blank" rel="noopener noreferrer">BscScan ↗</a>
+            <a class="ext-link" href="${escapeHtml(ct.explorerUrl)}" target="_blank" rel="noopener noreferrer">BscScan<svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
           </div>
 
           <div class="contract-kv-grid">
